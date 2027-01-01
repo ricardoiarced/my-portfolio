@@ -1,0 +1,16 @@
+---
+import Blog from "../../layouts/Blog.astro";
+import { blogUrl, publishedPosts } from "../../data/blog";
+
+const posts = await publishedPosts();
+---
+<Blog title="Blog" description="Writing about software development by Ricardo Arce.">
+  {posts.length === 0 && <p>No posts yet.</p>}
+  {posts.map(({ id, data }) => (
+    <article>
+      <time datetime={data.date.toISOString()}>{data.date.toISOString().slice(0, 10)}</time>
+      <h2><a href={blogUrl + id + ".html"}>{data.title}</a></h2>
+      <p>{data.description}</p>
+    </article>
+  ))}
+</Blog>
